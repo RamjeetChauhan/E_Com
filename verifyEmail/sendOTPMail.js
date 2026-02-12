@@ -1,0 +1,28 @@
+import nodemailer from 'nodemailer'
+import 'dotenv/config'
+
+export const sendOTPMail =async(otp, email) => {
+  
+    const transporter = nodemailer.createTransport({
+        service:'gmail',
+        auth: {
+            user: process.env.MAIL_USER,
+            pass: process.env.MAIL_PASS
+        }
+    });
+    const mailConfigurations = {
+        from: process.env.MAIL_USER, 
+        to: email,
+        subject: 'Pasword Reset OTP',
+        html: `<p>Your Password Reset OTP is <b>${otp}</b> </p>`
+    };
+
+    transporter.sendMail(mailConfigurations, function(error,info){
+        if(error) throw Error(error);
+        console.log('OTP Sent Scussfully');
+        console.log(info);  
+        
+    })
+
+}
+export default sendOTPMail; 
