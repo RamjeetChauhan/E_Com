@@ -10,9 +10,6 @@ import cors from "cors";
 
 // Connect to Database
 connectDB();
-
-// Middleware
-// Initialize Express app
 const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
